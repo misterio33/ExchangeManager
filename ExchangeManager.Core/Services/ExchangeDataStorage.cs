@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using ExchangeManager.Core.Models;
 using ExchangeManager.Core.Services.Interfaces;
 
@@ -9,7 +10,8 @@ public class ExchangeDataStorage : IExchangeDataStorage
 	private readonly List<ExchangeData> _exchanges = [];
 	private readonly JsonSerializerOptions _jsonOptions = new()
 	{
-		PropertyNameCaseInsensitive = true
+		PropertyNameCaseInsensitive = true,
+		Converters = { new JsonStringEnumConverter() }
 	};
 
 	public IReadOnlyList<ExchangeData> Exchanges => _exchanges;
