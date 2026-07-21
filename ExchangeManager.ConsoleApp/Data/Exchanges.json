@@ -1,0 +1,26 @@
+[
+	{
+		"exchangeId": "exchange-1",
+		"orderBookPath": "Data/OrderBooks/OrderDataExchange1.json",
+		"limits": {
+			"eurBalance": 100000.00,
+			"btcBalance": 25.00000000
+		}
+	},
+	{
+		"exchangeId": "exchange-2",
+		"orderBookPath": "Data/OrderBooks/OrderDataExchange2.json",
+		"limits": {
+			"eurBalance": 60000.00,
+			"btcBalance": 10.00000000
+		}
+	},
+	{
+		"exchangeId": "exchange-3",
+		"orderBookPath": "Data/OrderBooks/OrderDataExchange3.json",
+		"limits": {
+			"eurBalance": 20000.00,
+			"btcBalance": 5.00000000
+		}
+	}
+]

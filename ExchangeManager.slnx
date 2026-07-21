@@ -1,1 +1,5 @@
-<Solution />
+<Solution>
+  <Folder Name="/Solution Items/" />
+  <Project Path="ExchangeManager.ConsoleApp/ExchangeManager.ConsoleApp.csproj" />
+  <Project Path="ExchangeManager.Core/ExchangeManager.Core.csproj" />
+</Solution>
