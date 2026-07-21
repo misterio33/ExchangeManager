@@ -1,6 +1,6 @@
 namespace ExchangeManager.Core.Models;
 
-public sealed class OrderBook
+public class OrderBook
 {
 	public DateTimeOffset AcqTime { get; set; }
 	public List<ExchangeOrder> Bids { get; set; } = [];
