@@ -5,4 +5,7 @@
     <Build Solution="Debug|*" Project="false" />
   </Project>
   <Project Path="ExchangeManager.Core/ExchangeManager.Core.csproj" />
+  <Project Path="ExchangeManager.WebApi/ExchangeManager.WebApi.csproj">
+    <Build Solution="Debug|*" Project="false" />
+  </Project>
 </Solution>
