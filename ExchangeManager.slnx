@@ -1,5 +1,8 @@
 <Solution>
   <Folder Name="/Solution Items/" />
   <Project Path="ExchangeManager.ConsoleApp/ExchangeManager.ConsoleApp.csproj" />
+  <Project Path="ExchangeManager.Core.Test/ExchangeManager.Core.Test.csproj">
+    <Build Solution="Debug|*" Project="false" />
+  </Project>
   <Project Path="ExchangeManager.Core/ExchangeManager.Core.csproj" />
 </Solution>
