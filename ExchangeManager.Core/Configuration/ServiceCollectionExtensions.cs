@@ -1,5 +1,7 @@
 ﻿using ExchangeManager.Core.Services;
 using ExchangeManager.Core.Services.Interfaces;
+using ExchangeManager.Core.Validation;
+using ExchangeManager.Core.Validation.Interfaces;
 using Microsoft.Extensions.DependencyInjection;
 using System.Runtime.CompilerServices;
 
@@ -10,6 +12,7 @@ public static class ServiceCollectionExtensions
 	public static IServiceCollection AddBusinessLogicServices(this IServiceCollection services)
 	{
 		services.AddSingleton<IExchangeService, ExchangeService>();
+		services.AddSingleton<IExchangeValidationService, ExchangeValidationService>();
 		services.AddSingleton<IExchangeDataStorage, ExchangeDataStorage>();
 		return services;
 	}

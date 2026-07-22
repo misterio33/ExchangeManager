@@ -4,5 +4,5 @@ namespace ExchangeManager.Core.Services.Interfaces;
 
 public interface IExchangeService
 {
-	Task<ExchangePlan> MakeBestExchange(ExchangeRequest request);
+	Task<ExchangePlan> MakeBestExchangeAsync(ExchangeRequest request);
 }

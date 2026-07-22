@@ -17,7 +17,7 @@ internal class Program
 
 		var exchangeService = serviceProvider.GetRequiredService<IExchangeService>();
 		var request = ConsoleHelper.ReadExchangeRequest();
-		var plan = await exchangeService.MakeBestExchange(request);
+		var plan = await exchangeService.MakeBestExchangeAsync(request);
 		ConsoleHelper.DisplayExchangePlan(request, plan);
 	}
 }

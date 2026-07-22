@@ -1,19 +1,19 @@
 using ExchangeManager.Core.Enums;
 using ExchangeManager.Core.Models;
 using ExchangeManager.Core.Services.Interfaces;
+using ExchangeManager.Core.Validation.Interfaces;
 
 namespace ExchangeManager.Core.Services;
 
-public class ExchangeService(IExchangeDataStorage storage) : IExchangeService
+public class ExchangeService(
+	IExchangeDataStorage storage,
+	IExchangeValidationService validationService) : IExchangeService
 {
-	public Task<ExchangePlan> MakeBestExchange(ExchangeRequest request)
+	public async Task<ExchangePlan> MakeBestExchangeAsync(ExchangeRequest request)
 	{
-		var plan = new ExchangePlan();
-		if (request.Amount <= 0)
-		{
-			return Task.FromResult(plan);
-		}
+		await validationService.ValidateAsync(request);
 
+		var plan = new ExchangePlan();
 		var isBuy = request.OperationType == OperationType.Buy;
 		var remainingAmount = request.Amount;
 		var remainingBalances = storage.Exchanges.ToDictionary(
@@ -66,6 +66,6 @@ public class ExchangeService(IExchangeDataStorage storage) : IExchangeService
 			remainingBalances[exchangeId] -= isBuy ? amount : totalAmount;
 		}
 
-		return Task.FromResult(plan);
+		return plan;
 	}
 }
