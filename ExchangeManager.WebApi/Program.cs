@@ -9,7 +9,8 @@ builder.Services.AddBusinessLogicServices();
 
 var app = builder.Build();
 
-await app.Services.LoadExchangeDataAsync();
+var exchangeConfigPath = Path.Combine(app.Environment.ContentRootPath, "Data", "Exchanges.json");
+await app.Services.LoadExchangeDataAsync(exchangeConfigPath);
 
 app.UseSwagger();
 app.UseSwaggerUI();

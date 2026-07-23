@@ -1,0 +1,9 @@
+services:
+  exchange-manager-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./ExchangeManager.Core/Data:/app/Data:ro

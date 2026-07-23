@@ -19,7 +19,11 @@ public static class ServiceCollectionExtensions
 
 	public static async Task LoadExchangeDataAsync(this IServiceProvider serviceProvider)
 	{
-		var configPath = GetDefaultExchangeConfigPath();
+		await serviceProvider.LoadExchangeDataAsync(GetDefaultExchangeConfigPath());
+	}
+
+	public static async Task LoadExchangeDataAsync(this IServiceProvider serviceProvider, string configPath)
+	{
 		var storage = serviceProvider.GetRequiredService<IExchangeDataStorage>();
 		await storage.LoadAsync(configPath);
 	}
