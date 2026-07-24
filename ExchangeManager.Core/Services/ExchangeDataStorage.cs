@@ -5,6 +5,7 @@ using ExchangeManager.Core.Services.Interfaces;
 
 namespace ExchangeManager.Core.Services;
 
+/// <inheritdoc />
 public class ExchangeDataStorage : IExchangeDataStorage
 {
 	private readonly List<ExchangeData> _exchanges = [];
@@ -14,8 +15,10 @@ public class ExchangeDataStorage : IExchangeDataStorage
 		Converters = { new JsonStringEnumConverter() }
 	};
 
+	/// <inheritdoc />
 	public IReadOnlyList<ExchangeData> Exchanges => _exchanges;
 
+	/// <inheritdoc />
 	public async Task LoadAsync(string exchangesConfigPath)
 	{
 		var configJson = await File.ReadAllTextAsync(exchangesConfigPath);

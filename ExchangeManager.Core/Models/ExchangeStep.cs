@@ -2,6 +2,9 @@ using ExchangeManager.Core.Enums;
 
 namespace ExchangeManager.Core.Models;
 
+/// <summary>
+/// Represents a single operation within an exchange plan.
+/// </summary>
 public class ExchangeStep
 {
 	public OperationType OperationType { get; set; }

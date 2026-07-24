@@ -1,5 +1,8 @@
 namespace ExchangeManager.Core.Models;
 
+/// <summary>
+/// Represents an exchange and its current data.
+/// </summary>
 public class ExchangeData
 {
 	public string ExchangeId { get; set; } = string.Empty;

@@ -31,6 +31,6 @@ public static class ServiceCollectionExtensions
 	private static string GetDefaultExchangeConfigPath([CallerFilePath] string sourceFilePath = "")
 	{
 		var projectDirectory = Path.GetFullPath(Path.Combine(Path.GetDirectoryName(sourceFilePath)!, ".."));
-		return Path.Combine(projectDirectory, "Data", "Exchanges.json");
+		return Path.Combine(projectDirectory, ExchangeDataPaths.DataDirectory, ExchangeDataPaths.ConfigFileName);
 	}
 }

@@ -5,10 +5,12 @@ using ExchangeManager.Core.Validation.Interfaces;
 
 namespace ExchangeManager.Core.Services;
 
+/// <inheritdoc />
 public class ExchangeService(
 	IExchangeDataStorage storage,
 	IExchangeValidationService validationService) : IExchangeService
 {
+	/// <inheritdoc />
 	public async Task<ExchangePlan> MakeBestExchangeAsync(ExchangeRequest request)
 	{
 		await validationService.ValidateAsync(request);

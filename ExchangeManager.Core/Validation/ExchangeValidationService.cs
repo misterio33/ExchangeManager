@@ -3,8 +3,10 @@ using ExchangeManager.Core.Validation.Interfaces;
 
 namespace ExchangeManager.Core.Validation;
 
+/// <inheritdoc />
 public class ExchangeValidationService : IExchangeValidationService
 {
+	/// <inheritdoc />
 	public Task ValidateAsync(ExchangeRequest request)
 	{
 		ArgumentNullException.ThrowIfNull(request);

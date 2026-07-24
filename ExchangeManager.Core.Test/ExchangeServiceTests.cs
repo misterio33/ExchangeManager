@@ -32,18 +32,18 @@ public class ExchangeServiceTests
 			CreateExchange("exchange-1", btcBalance: 2m, eurBalance: 0m, asks: [new() { Amount = 2m, Price = 100m }]),
 			CreateExchange("exchange-2", btcBalance: 1m, eurBalance: 0m, asks: [new() { Amount = 2m, Price = 90m }])
 		];
-		var request = new ExchangeRequest { OperationType = OperationType.Buy, Amount = 2.5m };
+		var request = new ExchangeRequest { OperationType = OperationType.Buy, Amount = 3m };
 
 		// Act
 		var plan = await _service.MakeBestExchangeAsync(request);
 
 		// Assert
 		_validationServiceMock.Verify(service => service.ValidateAsync(request), Times.Once);
-		Assert.Equal(240m, plan.TotalAmount);
+		Assert.Equal(290m, plan.TotalAmount);
 		Assert.Collection(
 			plan.Steps,
 			step => AssertStep(step, OperationType.Buy, "exchange-2", 1m, 90m),
-			step => AssertStep(step, OperationType.Buy, "exchange-1", 1.5m, 100m));
+			step => AssertStep(step, OperationType.Buy, "exchange-1", 2m, 100m));
 	}
 
 	[Fact]
@@ -77,26 +77,26 @@ public class ExchangeServiceTests
 		[
 			CreateExchange(
 				"exchange-1",
-				btcBalance: 1.5m,
+				btcBalance: 2m,
 				eurBalance: 0m,
 				asks:
 				[
 					new() { Amount = 1m, Price = 90m },
-					new() { Amount = 1m, Price = 100m }
+					new() { Amount = 2m, Price = 100m }
 				])
 		];
-		var request = new ExchangeRequest { OperationType = OperationType.Buy, Amount = 2m };
+		var request = new ExchangeRequest { OperationType = OperationType.Buy, Amount = 3m };
 
 		// Act
 		var plan = await _service.MakeBestExchangeAsync(request);
 
 		// Assert
-		Assert.Equal(140m, plan.TotalAmount);
-		Assert.Equal(1.5m, plan.Steps.Sum(step => step.CurrencyAmount));
+		Assert.Equal(190m, plan.TotalAmount);
+		Assert.Equal(2m, plan.Steps.Sum(step => step.CurrencyAmount));
 		Assert.Collection(
 			plan.Steps,
 			step => AssertStep(step, OperationType.Buy, "exchange-1", 1m, 90m),
-			step => AssertStep(step, OperationType.Buy, "exchange-1", 0.5m, 100m));
+			step => AssertStep(step, OperationType.Buy, "exchange-1", 1m, 100m));
 	}
 
 	[Fact]
@@ -108,7 +108,7 @@ public class ExchangeServiceTests
 			CreateExchange(
 				"exchange-1",
 				btcBalance: 0m,
-				eurBalance: 250m,
+				eurBalance: 280m,
 				bids:
 				[
 					new() { Amount = 2m, Price = 100m },
@@ -121,12 +121,12 @@ public class ExchangeServiceTests
 		var plan = await _service.MakeBestExchangeAsync(request);
 
 		// Assert
-		Assert.Equal(250m, plan.TotalAmount);
-		Assert.Equal(2.625m, plan.Steps.Sum(step => step.CurrencyAmount));
+		Assert.Equal(280m, plan.TotalAmount);
+		Assert.Equal(3m, plan.Steps.Sum(step => step.CurrencyAmount));
 		Assert.Collection(
 			plan.Steps,
 			step => AssertStep(step, OperationType.Sell, "exchange-1", 2m, 100m),
-			step => AssertStep(step, OperationType.Sell, "exchange-1", 0.625m, 80m));
+			step => AssertStep(step, OperationType.Sell, "exchange-1", 1m, 80m));
 	}
 
 	private static ExchangeData CreateExchange(

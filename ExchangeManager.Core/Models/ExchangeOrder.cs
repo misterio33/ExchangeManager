@@ -3,6 +3,9 @@ using ExchangeManager.Core.Enums;
 
 namespace ExchangeManager.Core.Models;
 
+/// <summary>
+/// Represents an order in an exchange order book.
+/// </summary>
 public class ExchangeOrder
 {
 	public string? Id { get; set; }
